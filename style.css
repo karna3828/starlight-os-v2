@@ -1,0 +1,2792 @@
+/* ================================================= */
+/* STARLIGHT OS V2 */
+/* CSS PART 1 */
+/* GLOBAL FOUNDATION + LUXURY THEME */
+/* ================================================= */
+
+
+/* ============================= */
+/* RESET */
+/* ============================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+
+html,
+body {
+
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+
+    color: white;
+
+}
+
+
+
+
+
+/* ============================= */
+/* BODY BACKGROUND */
+/* ============================= */
+
+body {
+
+    position: relative;
+
+    background:
+
+    radial-gradient(
+        circle at top,
+        rgba(255,215,0,0.15),
+        transparent 35%
+    ),
+
+    linear-gradient(
+        135deg,
+        #000000,
+        #080808,
+        #020202
+    );
+
+}
+
+
+
+
+
+/* ============================= */
+/* STARS BACKGROUND */
+/* ============================= */
+
+#stars {
+
+    position: fixed;
+
+    width: 100%;
+    height: 100%;
+
+    top: 0;
+    left: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 0;
+
+}
+
+
+
+
+
+#stars::before,
+#stars::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 2px;
+    height: 2px;
+
+    background: white;
+
+    border-radius: 50%;
+
+    box-shadow:
+
+    20px 50px white,
+    100px 120px #ffd700,
+    180px 80px white,
+    260px 200px #fff,
+    350px 40px white,
+    450px 160px #ffd700,
+    550px 90px white,
+    680px 250px white,
+    800px 100px #ffd700,
+    920px 300px white,
+    1100px 180px white,
+    1250px 70px #ffd700,
+    1400px 250px white;
+
+    animation: starMove 20s linear infinite;
+
+}
+
+
+
+
+
+#stars::after {
+
+    width: 3px;
+    height: 3px;
+
+    opacity: 0.5;
+
+    animation-duration: 30s;
+
+}
+
+
+
+
+
+@keyframes starMove {
+
+    from {
+
+        transform: translateY(0);
+
+    }
+
+
+    to {
+
+        transform: translateY(-150px);
+
+    }
+
+}
+
+
+
+
+
+/* ============================= */
+/* SCENE SYSTEM */
+/* ============================= */
+
+
+.scene {
+
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    top: 0;
+    left: 0;
+
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+
+    opacity: 0;
+
+    visibility: hidden;
+
+
+    transform: scale(1.05);
+
+
+    transition:
+
+    opacity 1.2s ease,
+    transform 1.2s ease,
+    visibility 1.2s;
+
+    
+    z-index: 5;
+
+}
+
+
+
+
+
+.scene.active {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: scale(1);
+
+}
+
+
+
+
+
+/* ============================= */
+/* COMMON GLASS STYLE */
+/* ============================= */
+
+
+.bootContainer,
+.verifyContainer,
+.scannerContainer,
+.analysisContainer,
+.welcomeContainer,
+.storyContainer,
+.journeyContainer,
+.memoryLoadingContainer,
+.letterContainer,
+.galleryContainer,
+.archiveContainer,
+.cakeContainer,
+.shutdownContainer,
+.endingContainer,
+.goodbyeContainer {
+
+
+    background:
+
+    rgba(255,255,255,0.06);
+
+
+    backdrop-filter:
+
+    blur(20px);
+
+
+    -webkit-backdrop-filter:
+
+    blur(20px);
+
+
+
+    border:
+
+    1px solid rgba(255,215,0,0.25);
+
+
+
+    box-shadow:
+
+    0 0 40px rgba(255,215,0,0.15);
+
+
+
+    border-radius: 25px;
+
+
+    padding: 40px;
+
+
+    text-align: center;
+
+
+}
+
+
+
+
+
+/* ============================= */
+/* GOLD TEXT STYLE */
+/* ============================= */
+
+
+h1,
+h2 {
+
+    color:
+
+    #ffd700;
+
+
+    text-shadow:
+
+    0 0 15px rgba(255,215,0,0.7);
+
+}
+
+
+
+
+
+p {
+
+    color:
+
+    rgba(255,255,255,0.85);
+
+
+    line-height: 1.8;
+
+}
+
+
+
+
+/* ============================= */
+/* CONTINUE TEXT */
+/* ============================= */
+
+
+.continueText {
+
+    margin-top: 30px;
+
+
+    color:
+
+    #ffd700;
+
+
+    font-size: 14px;
+
+
+    letter-spacing: 2px;
+
+
+    animation:
+
+    pulseText 2s infinite;
+
+}
+
+
+
+
+@keyframes pulseText {
+
+
+    0% {
+
+        opacity: .4;
+
+    }
+
+
+    50% {
+
+        opacity: 1;
+
+    }
+
+
+    100% {
+
+        opacity: .4;
+
+    }
+
+
+}
+/* ================================================= */
+/* STARLIGHT OS V2 */
+/* CSS PART 2 */
+/* BOOT + VERIFICATION + SCANNER */
+/* ================================================= */
+
+
+
+/* ============================= */
+/* BOOT SCREEN */
+/* ============================= */
+
+
+.bootContainer {
+
+    width: 500px;
+
+}
+
+
+
+.logo {
+
+    font-size: 55px;
+
+    letter-spacing: 8px;
+
+    margin-bottom: 10px;
+
+    animation: logoGlow 3s infinite alternate;
+
+}
+
+
+
+.version {
+
+    color: rgba(255,215,0,0.7);
+
+    letter-spacing: 4px;
+
+    margin-bottom: 35px;
+
+}
+
+
+
+
+
+@keyframes logoGlow {
+
+    from {
+
+        text-shadow:
+
+        0 0 10px #ffd700;
+
+    }
+
+
+    to {
+
+        text-shadow:
+
+        0 0 35px #ffd700,
+        0 0 60px rgba(255,215,0,0.5);
+
+    }
+
+}
+
+
+
+
+
+/* ============================= */
+/* TERMINAL */
+/* ============================= */
+
+
+.terminal,
+.verifyTerminal,
+.shutdownTerminal {
+
+
+    margin-top: 20px;
+
+
+    background:
+
+    rgba(0,0,0,0.5);
+
+
+    border-radius: 15px;
+
+
+    padding: 20px;
+
+
+    border:
+
+    1px solid rgba(255,215,0,0.2);
+
+
+    text-align: left;
+
+
+}
+
+
+
+.terminal p,
+.verifyTerminal p,
+.shutdownTerminal p {
+
+
+    color:
+
+    #ffd700;
+
+
+    font-family:
+
+    monospace;
+
+
+    font-size: 15px;
+
+
+}
+
+
+
+
+
+/* ============================= */
+/* BOOT PROGRESS */
+/* ============================= */
+
+
+.progressContainer {
+
+
+    width: 100%;
+
+
+    height: 12px;
+
+
+    margin-top: 30px;
+
+
+    background:
+
+    rgba(255,255,255,0.1);
+
+
+    border-radius: 20px;
+
+
+    overflow: hidden;
+
+
+}
+
+
+
+#progressBar {
+
+
+    width: 0%;
+
+
+    height: 100%;
+
+
+    background:
+
+    linear-gradient(
+
+    90deg,
+
+    #ffd700,
+
+    #fff1a8
+
+    );
+
+
+    box-shadow:
+
+    0 0 20px #ffd700;
+
+
+    border-radius: inherit;
+
+
+    transition:
+
+    width 0.4s ease;
+
+
+}
+
+
+
+
+
+#bootPercent {
+
+
+    margin-top: 15px;
+
+
+    font-size: 18px;
+
+
+    color:
+
+    #ffd700;
+
+
+}
+
+
+
+
+
+/* ============================= */
+/* OWNER VERIFICATION */
+/* ============================= */
+
+
+.verifyContainer {
+
+
+    width: 600px;
+
+
+}
+
+
+
+.verifyContainer h2 {
+
+
+    margin-bottom: 25px;
+
+
+    letter-spacing: 3px;
+
+
+}
+
+
+
+
+
+.verifyTerminal {
+
+
+    min-height: 220px;
+
+
+}
+
+
+
+
+
+/* ============================= */
+/* FACE SCANNER */
+/* ============================= */
+
+
+.scannerContainer {
+
+
+    width: 500px;
+
+
+}
+
+
+
+
+
+.scannerContainer h2 {
+
+
+    margin-bottom: 30px;
+
+
+}
+
+
+
+
+
+.scannerBox {
+
+
+    position: relative;
+
+
+    width: 260px;
+
+
+    height: 320px;
+
+
+    margin:
+
+    auto;
+
+
+    overflow: hidden;
+
+
+    border-radius: 25px;
+
+
+    border:
+
+    2px solid rgba(255,215,0,0.5);
+
+
+    box-shadow:
+
+    0 0 35px rgba(255,215,0,0.25);
+
+
+}
+
+
+
+
+
+#scanImage {
+
+
+    width: 100%;
+
+
+    height: 100%;
+
+
+    object-fit: cover;
+
+
+}
+
+
+
+
+
+#scanLine {
+
+
+    position: absolute;
+
+
+    left: 0;
+
+
+    top: 0;
+
+
+    width: 100%;
+
+
+    height: 3px;
+
+
+    background:
+
+    #ffd700;
+
+
+    box-shadow:
+
+    0 0 20px #ffd700;
+
+
+    animation:
+
+    scanMove 2.5s infinite linear;
+
+
+}
+
+
+
+
+
+@keyframes scanMove {
+
+
+    0% {
+
+        top: 0;
+
+    }
+
+
+    50% {
+
+        top: 100%;
+
+    }
+
+
+    100% {
+
+        top: 0;
+
+    }
+
+
+}
+
+
+
+
+
+#scannerStatus {
+
+
+    margin-top: 25px;
+
+
+    color:
+
+    #ffd700;
+
+
+    letter-spacing: 2px;
+
+
+}
+
+
+
+
+
+/* ============================= */
+/* AI ANALYSIS */
+/* ============================= */
+
+
+.analysisContainer {
+
+
+    width: 650px;
+
+
+}
+
+
+
+
+
+#analysisBox {
+
+
+    margin-top: 25px;
+
+
+    min-height: 180px;
+
+
+    padding: 25px;
+
+
+    border-radius: 20px;
+
+
+    background:
+
+    rgba(0,0,0,0.35);
+
+
+    border:
+
+    1px solid rgba(255,215,0,0.2);
+
+
+    text-align: left;
+
+
+}
+/* ================================================= */
+/* STARLIGHT OS V2 */
+/* CSS PART 3 */
+/* WELCOME + DESKTOP + MEMORY ICONS */
+/* ================================================= */
+
+
+
+/* ============================= */
+/* AI WELCOME SCREEN */
+/* ============================= */
+
+
+.welcomeContainer {
+
+    width: 650px;
+
+}
+
+
+
+.welcomeContainer h1 {
+
+    font-size: 55px;
+
+    margin-bottom: 15px;
+
+}
+
+
+
+.welcomeContainer h2 {
+
+    font-size: 30px;
+
+    margin-bottom: 30px;
+
+}
+
+
+
+.welcomeContainer p {
+
+    font-size: 18px;
+
+    margin: 15px 0;
+
+}
+
+
+
+
+
+#enterSystem {
+
+
+    margin-top: 35px;
+
+
+    padding: 15px 45px;
+
+
+    border-radius: 40px;
+
+
+    border:
+
+    1px solid #ffd700;
+
+
+    background:
+
+    rgba(255,215,0,0.1);
+
+
+    color:
+
+    #ffd700;
+
+
+    font-size: 16px;
+
+
+    letter-spacing: 2px;
+
+
+    cursor: pointer;
+
+
+    transition:
+
+    0.4s ease;
+
+
+}
+
+
+
+
+
+#enterSystem:hover {
+
+
+    background:
+
+    #ffd700;
+
+
+    color:
+
+    black;
+
+
+    box-shadow:
+
+    0 0 35px #ffd700;
+
+
+    transform:
+
+    scale(1.05);
+
+
+}
+
+
+
+
+
+
+
+/* ============================= */
+/* DESKTOP SCREEN */
+/* ============================= */
+
+
+#desktopScreen {
+
+
+    flex-direction: column;
+
+
+    justify-content: flex-start;
+
+
+}
+
+
+
+
+
+.topBar {
+
+
+    position:
+
+    absolute;
+
+
+    top: 25px;
+
+
+    left: 30px;
+
+
+    right: 30px;
+
+
+    height: 55px;
+
+
+    display:
+
+    flex;
+
+
+    justify-content:
+
+    space-between;
+
+
+    align-items:
+
+    center;
+
+
+    padding:
+
+    0 25px;
+
+
+    background:
+
+    rgba(255,255,255,0.08);
+
+
+    backdrop-filter:
+
+    blur(15px);
+
+
+    border-radius:
+
+    20px;
+
+
+    border:
+
+    1px solid rgba(255,215,0,0.2);
+
+
+}
+
+
+
+
+
+.leftStatus {
+
+
+    color:
+
+    #ffd700;
+
+
+    letter-spacing:
+
+    2px;
+
+
+}
+
+
+
+
+
+#clock {
+
+
+    color:
+
+    white;
+
+
+    font-family:
+
+    monospace;
+
+
+}
+
+
+
+
+
+/* ============================= */
+/* DESKTOP ICONS */
+/* ============================= */
+
+
+.desktopIcons {
+
+
+    display:
+
+    grid;
+
+
+    grid-template-columns:
+
+    repeat(3,150px);
+
+
+    gap:
+
+    45px;
+
+
+    margin-top:
+
+    130px;
+
+
+}
+
+
+
+
+
+.desktopIcon {
+
+
+    width:
+
+    150px;
+
+
+    height:
+
+    150px;
+
+
+    border-radius:
+
+    30px;
+
+
+    background:
+
+    rgba(255,255,255,0.08);
+
+
+    backdrop-filter:
+
+    blur(20px);
+
+
+    border:
+
+    1px solid rgba(255,215,0,0.25);
+
+
+    display:
+
+    flex;
+
+
+    flex-direction:
+
+    column;
+
+
+    justify-content:
+
+    center;
+
+
+    align-items:
+
+    center;
+
+
+    cursor:
+
+    pointer;
+
+
+    transition:
+
+    0.4s ease;
+
+
+}
+
+
+
+
+
+.desktopIcon:hover {
+
+
+    transform:
+
+    translateY(-10px);
+
+
+    box-shadow:
+
+    0 0 35px rgba(255,215,0,0.4);
+
+
+}
+
+
+
+
+
+.desktopIcon.disabled {
+
+
+    opacity:
+
+    0.65;
+
+
+}
+
+
+
+
+
+.emoji {
+
+
+    font-size:
+
+    45px;
+
+
+    margin-bottom:
+
+    12px;
+
+
+}
+
+
+
+
+
+.desktopIcon span {
+
+
+    color:
+
+    #ffd700;
+
+
+    font-size:
+
+    14px;
+
+
+    text-align:
+
+    center;
+
+
+}
+
+
+
+
+
+
+
+/* ============================= */
+/* STORY COMMON DESIGN */
+/* ============================= */
+
+
+.storyContainer {
+
+
+    width:
+
+    750px;
+
+
+}
+
+
+
+
+
+.storyContainer h1 {
+
+
+    font-size:
+
+    42px;
+
+
+    margin-bottom:
+
+    25px;
+
+
+}
+
+
+
+
+
+.storyContainer h2 {
+
+
+    font-size:
+
+    30px;
+
+
+    margin-bottom:
+
+    25px;
+
+
+}
+
+
+
+
+
+.storyBox {
+
+
+    min-height:
+
+    180px;
+
+
+    padding:
+
+    30px;
+
+
+    border-radius:
+
+    25px;
+
+
+    background:
+
+    rgba(0,0,0,0.35);
+
+
+    border:
+
+    1px solid rgba(255,215,0,0.25);
+
+
+}
+
+
+
+
+
+.storyBox p {
+
+
+    font-size:
+
+    18px;
+
+
+    line-height:
+
+    2;
+
+
+}
+
+
+
+
+
+
+/* ============================= */
+/* JOURNEY SCREEN */
+/* ============================= */
+
+
+.journeyContainer {
+
+
+    width:
+
+    700px;
+
+
+}
+
+
+
+
+
+.journeyContainer h1 {
+
+
+    font-size:
+
+    48px;
+
+
+    margin-bottom:
+
+    25px;
+
+
+}
+
+
+
+
+
+/* ============================= */
+/* MEMORY LOADING */
+/* ============================= */
+
+
+.memoryLoadingContainer {
+
+
+    width:
+
+    600px;
+
+
+}
+
+
+
+
+
+.memoryBar {
+
+
+    width:
+
+    100%;
+
+
+    height:
+
+    12px;
+
+
+    margin-top:
+
+    30px;
+
+
+    background:
+
+    rgba(255,255,255,0.1);
+
+
+    border-radius:
+
+    20px;
+
+
+    overflow:
+
+    hidden;
+
+
+}
+
+
+
+
+
+#memoryProgress,
+#emotionProgress,
+#archiveProgress {
+
+
+    height:
+
+    100%;
+
+
+    width:
+
+    0%;
+
+
+    background:
+
+    linear-gradient(
+
+    90deg,
+
+    #ffd700,
+
+    white
+
+    );
+
+
+    box-shadow:
+
+    0 0 20px #ffd700;
+
+
+    transition:
+
+    width 0.5s ease;
+
+
+}
+/* ================================================= */
+/* STARLIGHT OS V2 */
+/* CSS PART 4 */
+/* HAPPY MOMENTS + TIMELINE + LETTER + GALLERY */
+/* ================================================= */
+
+
+
+/* ============================= */
+/* CUTE MOMENTS */
+/* ============================= */
+
+
+.momentCards {
+
+
+    display:
+
+    flex;
+
+
+    gap:
+
+    25px;
+
+
+    justify-content:
+
+    center;
+
+
+    margin-top:
+
+    35px;
+
+
+}
+
+
+
+
+
+.momentCard {
+
+
+    width:
+
+    210px;
+
+
+    min-height:
+
+    180px;
+
+
+    padding:
+
+    25px;
+
+
+    background:
+
+    rgba(255,255,255,0.08);
+
+
+    backdrop-filter:
+
+    blur(15px);
+
+
+    border-radius:
+
+    25px;
+
+
+    border:
+
+    1px solid rgba(255,215,0,0.25);
+
+
+    transition:
+
+    0.4s ease;
+
+
+}
+
+
+
+
+
+.momentCard:hover {
+
+
+    transform:
+
+    translateY(-10px);
+
+
+    box-shadow:
+
+    0 0 30px rgba(255,215,0,0.3);
+
+
+}
+
+
+
+
+
+.momentCard h3 {
+
+
+    color:
+
+    #ffd700;
+
+
+    margin-bottom:
+
+    15px;
+
+
+}
+
+
+
+
+
+.momentCard p {
+
+
+    font-size:
+
+    14px;
+
+
+}
+
+
+
+
+
+
+/* ============================= */
+/* EMOTIONAL STORY */
+/* ============================= */
+
+
+#emotionalStoryScreen .storyBox {
+
+
+    min-height:
+
+    250px;
+
+
+}
+
+
+
+
+
+#emotionalStoryText {
+
+
+    font-size:
+
+    20px;
+
+
+    font-style:
+
+    italic;
+
+
+}
+
+
+
+
+
+/* ============================= */
+/* TIMELINE */
+/* ============================= */
+
+
+.timelineContainer {
+
+
+    width:
+
+    850px;
+
+
+}
+
+
+
+
+
+.timelineIntro {
+
+
+    margin-bottom:
+
+    40px;
+
+
+}
+
+
+
+
+
+.timeline {
+
+
+    position:
+
+    relative;
+
+
+    padding-left:
+
+    40px;
+
+
+}
+
+
+
+
+
+.timeline::before {
+
+
+    content:"";
+
+
+    position:
+
+    absolute;
+
+
+    left:
+
+    18px;
+
+
+    top:
+
+    0;
+
+
+    width:
+
+    3px;
+
+
+    height:
+
+    100%;
+
+
+    background:
+
+    #ffd700;
+
+
+    box-shadow:
+
+    0 0 20px #ffd700;
+
+
+}
+
+
+
+
+
+.timelineItem {
+
+
+    position:
+
+    relative;
+
+
+    margin-bottom:
+
+    35px;
+
+
+}
+
+
+
+
+
+.timelineDot {
+
+
+    position:
+
+    absolute;
+
+
+    left:
+
+    -30px;
+
+
+    top:
+
+    15px;
+
+
+    width:
+
+    18px;
+
+
+    height:
+
+    18px;
+
+
+    border-radius:
+
+    50%;
+
+
+    background:
+
+    #ffd700;
+
+
+    box-shadow:
+
+    0 0 20px #ffd700;
+
+
+}
+
+
+
+
+
+.timelineContent {
+
+
+    background:
+
+    rgba(255,255,255,0.08);
+
+
+    padding:
+
+    20px;
+
+
+    border-radius:
+
+    20px;
+
+
+    border:
+
+    1px solid rgba(255,215,0,0.2);
+
+
+}
+
+
+
+
+
+.timelineContent h3 {
+
+
+    color:
+
+    #ffd700;
+
+
+    margin-bottom:
+
+    10px;
+
+
+}
+
+
+
+
+
+
+
+/* ============================= */
+/* SECRET LETTER */
+/* ============================= */
+
+
+.letterContainer {
+
+
+    width:
+
+    750px;
+
+
+}
+
+
+
+
+
+#letterPaper {
+
+
+    margin-top:
+
+    30px;
+
+
+    padding:
+
+    45px;
+
+
+    min-height:
+
+    350px;
+
+
+    background:
+
+    rgba(255,245,200,0.08);
+
+
+    border-radius:
+
+    25px;
+
+
+    border:
+
+    1px solid rgba(255,215,0,0.35);
+
+
+    box-shadow:
+
+    0 0 40px rgba(255,215,0,0.15);
+
+
+    text-align:
+
+    left;
+
+
+}
+
+
+
+
+
+#letterContent {
+
+
+    color:
+
+    #fff5c4;
+
+
+    font-family:
+
+    cursive;
+
+
+    font-size:
+
+    22px;
+
+
+    line-height:
+
+    2;
+
+
+}
+
+
+
+
+
+
+
+/* ============================= */
+/* MEMORY GALLERY */
+/* ============================= */
+
+
+.galleryContainer {
+
+
+    width:
+
+    700px;
+
+
+}
+
+
+
+
+
+#galleryImage {
+
+
+    width:
+
+    380px;
+
+
+    height:
+
+    380px;
+
+
+    object-fit:
+
+    cover;
+
+
+    border-radius:
+
+    30px;
+
+
+    margin:
+
+    30px auto;
+
+
+    display:
+
+    block;
+
+
+    border:
+
+    2px solid rgba(255,215,0,0.5);
+
+
+    box-shadow:
+
+    0 0 40px rgba(255,215,0,0.25);
+
+
+    transition:
+
+    0.6s ease;
+
+
+}
+
+
+
+
+
+#galleryImage:hover {
+
+
+    transform:
+
+    scale(1.03);
+
+
+}
+
+
+
+
+
+#galleryTitle {
+
+
+    color:
+
+    #ffd700;
+
+
+    font-size:
+
+    25px;
+
+
+}
+
+
+
+
+
+#galleryCaption {
+
+
+    margin-top:
+
+    15px;
+
+
+    font-size:
+
+    17px;
+
+
+}
+
+
+
+
+
+.galleryCounter {
+
+
+    margin-top:
+
+    25px;
+
+
+    color:
+
+    #ffd700;
+
+
+    font-size:
+
+    18px;
+
+
+}
+/* ================================================= */
+/* STARLIGHT OS V2 */
+/* CSS PART 5 */
+/* CAKE + FIREWORKS + SHUTDOWN + ENDING */
+/* ================================================= */
+
+
+
+/* ============================= */
+/* BIRTHDAY CAKE */
+/* ============================= */
+
+
+.cakeContainer {
+
+
+    width:
+
+    600px;
+
+
+}
+
+
+
+
+
+.cakeContainer h1 {
+
+
+    font-size:
+
+    50px;
+
+
+    margin-bottom:
+
+    40px;
+
+
+}
+
+
+
+
+
+#cake {
+
+
+    font-size:
+
+    130px;
+
+
+    cursor:
+
+    pointer;
+
+
+    display:
+
+    inline-block;
+
+
+    animation:
+
+    cakeFloat 3s ease-in-out infinite;
+
+
+    filter:
+
+    drop-shadow(
+
+    0 0 25px rgba(255,215,0,0.6)
+
+    );
+
+
+    transition:
+
+    0.5s ease;
+
+
+}
+
+
+
+
+
+#cake:hover {
+
+
+    transform:
+
+    scale(1.15);
+
+
+}
+
+
+
+@keyframes cakeFloat {
+
+
+    0% {
+
+        transform:
+
+        translateY(0);
+
+    }
+
+
+    50% {
+
+        transform:
+
+        translateY(-15px);
+
+    }
+
+
+    100% {
+
+        transform:
+
+        translateY(0);
+
+    }
+
+
+}
+
+
+
+
+
+
+
+/* ============================= */
+/* FIREWORKS SCREEN */
+/* ============================= */
+
+
+#fireworkScreen {
+
+
+    background:
+
+    black;
+
+
+}
+
+
+
+
+
+#fireworksCanvas {
+
+
+    position:
+
+    absolute;
+
+
+    width:
+
+    100%;
+
+
+    height:
+
+    100%;
+
+
+}
+
+
+
+
+
+
+
+/* ============================= */
+/* SHUTDOWN SCREEN */
+/* ============================= */
+
+
+.shutdownContainer {
+
+
+    width:
+
+    650px;
+
+
+}
+
+
+
+
+
+.shutdownContainer h1 {
+
+
+    font-size:
+
+    55px;
+
+
+    letter-spacing:
+
+    5px;
+
+
+}
+
+
+
+
+
+.shutdownTerminal {
+
+
+    margin-top:
+
+    35px;
+
+
+    min-height:
+
+    250px;
+
+
+}
+
+
+
+
+
+.shutdownTerminal p {
+
+
+    margin:
+
+    12px 0;
+
+
+}
+
+
+
+
+
+
+
+/* ============================= */
+/* BLACK SCREEN */
+/* ============================= */
+
+
+#blackScreen {
+
+
+    background:
+
+    black;
+
+
+}
+
+
+
+
+
+/* ============================= */
+/* FINAL ENDING */
+/* ============================= */
+
+
+.endingContainer {
+
+
+    width:
+
+    800px;
+
+
+    background:
+
+    transparent;
+
+
+    border:
+
+    none;
+
+
+    box-shadow:
+
+    none;
+
+
+}
+
+
+
+
+
+#endingTitle {
+
+
+    font-size:
+
+    55px;
+
+
+    line-height:
+
+    1.5;
+
+
+}
+
+
+
+
+
+#endingMessage {
+
+
+    margin-top:
+
+    35px;
+
+
+    font-size:
+
+    28px;
+
+
+    color:
+
+    #fff5c4;
+
+
+}
+
+
+
+
+
+#birthdayWish {
+
+
+    margin-top:
+
+    45px;
+
+
+    font-size:
+
+    40px;
+
+
+    color:
+
+    #ffd700;
+
+
+}
+
+
+
+
+
+#signature {
+
+
+    margin-top:
+
+    50px;
+
+
+    font-size:
+
+    22px;
+
+
+    color:
+
+    rgba(255,255,255,0.8);
+
+
+    line-height:
+
+    1.8;
+
+
+}
+
+
+
+
+
+
+
+/* ============================= */
+/* GOODBYE SCREEN */
+/* ============================= */
+
+
+.goodbyeContainer {
+
+
+    width:
+
+    650px;
+
+
+}
+
+
+
+
+
+.goodbyeContainer h1 {
+
+
+    font-size:
+
+    50px;
+
+
+}
+
+
+
+
+
+.goodbyeContainer h3 {
+
+
+    margin-top:
+
+    35px;
+
+
+    color:
+
+    #ffd700;
+
+
+}
+
+
+
+
+
+
+
+/* ============================= */
+/* FLOATING HEARTS */
+/* ============================= */
+
+
+#floatingHearts {
+
+
+    position:
+
+    fixed;
+
+
+    bottom:
+
+    0;
+
+
+    left:
+
+    0;
+
+
+    width:
+
+    100%;
+
+
+    height:
+
+    100%;
+
+
+    pointer-events:
+
+    none;
+
+
+    overflow:
+
+    hidden;
+
+
+    z-index:
+
+    10;
+
+
+}
+
+
+
+
+
+
+
+/* ============================= */
+/* PARTICLES */
+/* ============================= */
+
+
+#particles {
+
+
+    position:
+
+    fixed;
+
+
+    width:
+
+    100%;
+
+
+    height:
+
+    100%;
+
+
+    top:
+
+    0;
+
+
+    left:
+
+    0;
+
+
+    pointer-events:
+
+    none;
+
+
+    z-index:
+
+    2;
+
+
+}
+
+
+
+
+
+/* ============================= */
+/* AUDIO */
+/* ============================= */
+
+
+audio {
+
+
+    display:
+
+    none;
+
+
+}
+#endingScreen,
+#goodbyeScreen,
+#blackScreen,
+#fireworkScreen {
+
+    z-index:20;
+
+}
+
+
+#floatingHearts{
+
+    z-index:3;
+
+}
